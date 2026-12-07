@@ -3,6 +3,7 @@ package dev.ngspace.neotooltipfix.mixin;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -29,9 +30,8 @@ public abstract class FixToolTipMixin {
 	}
 	
 	@Inject(method = "tooltip", at = @At(value = "HEAD"))
-	public void fix(Font textRenderer, List<ClientTooltipComponent> components, int x, int y,
-			ClientTooltipPositioner positioner, Identifier style, boolean extraSpaceAfterFirstLine, CallbackInfo ci) {
-		Helper.newFix(components, textRenderer, x, guiWidth());
+	public void fix(final Font font, final List<ClientTooltipComponent> lines, final int xo, final int yo, final ClientTooltipPositioner positioner, final @Nullable Identifier style, int linesBeforeExtraSpace, CallbackInfo ci) {
+		Helper.newFix(lines, font, xo, guiWidth());
 	}
 	
 	@ModifyVariable(method = "tooltip", at = @At(value = "INVOKE", target = "Lorg/joml/Matrix3x2fStack;pushMatrix()Lorg/joml/Matrix3x2fStack;"), index = 13)
