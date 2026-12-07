@@ -34,7 +34,7 @@ public abstract class FixToolTipMixin {
 		Helper.newFix(lines, font, xo, guiWidth());
 	}
 	
-	@ModifyVariable(method = "tooltip", at = @At(value = "INVOKE", target = "Lorg/joml/Matrix3x2fStack;pushMatrix()Lorg/joml/Matrix3x2fStack;"), index = 13)
+	@ModifyVariable(method = "tooltip", at = @At(value = "INVOKE", target = "Lorg/joml/Matrix3x2fStack;pushMatrix()Lorg/joml/Matrix3x2fStack;"), index = 15)
 	public int modifyRenderX(int value, Font textRenderer, List<ClientTooltipComponent> components, int x) {
 		return Helper.shouldFlip(components, textRenderer, x);
 	}
