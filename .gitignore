@@ -4,6 +4,7 @@ run/
 **/build/
 !src/**/build/
 remappedSrc/
+.idea/
 
 # Ignore Gradle GUI config
 gradle-app.setting

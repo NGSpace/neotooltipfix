@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "dev.ngspace.neotooltipfix.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "FixToolTipMixin",
+    "OrderedTextToolTipAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
